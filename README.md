@@ -55,3 +55,6 @@ Verify the new `/impressum/` and `/privacy/` pages against the deployed infrastr
 
 ## Review before merging
 Review blog claims and personal voice, the legal publication checklist, responsive navigation, all links, and the production deployment. The GitHub branch is a proposed update and is not evidence that the live domain has been deployed or visually browser-tested.
+
+## Design direction: Editorial (test branch)
+This branch restyles the site with the "Editorial" direction. Structure, content files and the publishing tool are the same as `main`. Visual ideas are adapted from Editorial by HTML5 UP (html5up.net, @ajlkn), CCA 3.0 (licence: html5up.net/license). Demo images from the template are not used.
