@@ -3,7 +3,7 @@
     "slug": "prompt-studio",
     "title": "Prompt Studio",
     "category": "AI tools",
-    "summary": "A structured workspace for designing prompts for multiple AI models.",
+    "summary": "A workspace for designing prompts across multiple AI models.",
     "status": "Live demo",
     "skills": [
       "Prompt engineering",
@@ -17,7 +17,7 @@
     "slug": "storynest",
     "title": "StoryNest",
     "category": "Web application",
-    "summary": "A digital reading and publishing platform for children's stories.",
+    "summary": "A reading and publishing platform for children's stories.",
     "status": "In development",
     "skills": [
       "Full-stack",
@@ -31,7 +31,7 @@
     "slug": "peopleflow",
     "title": "PeopleFlow",
     "category": "AI automation",
-    "summary": "An agent-assisted HR onboarding and workflow automation prototype.",
+    "summary": "A prototype for agent-assisted HR onboarding and workflow automation.",
     "status": "In development",
     "skills": [
       "n8n",
@@ -45,7 +45,7 @@
     "slug": "knowledge-graph-lab",
     "title": "Knowledge Graph Lab",
     "category": "Research",
-    "summary": "Experiments connecting structured knowledge, Neo4j, and language models.",
+    "summary": "Experiments connecting structured knowledge, Neo4j and language models.",
     "status": "Revisiting",
     "skills": [
       "Knowledge graphs",

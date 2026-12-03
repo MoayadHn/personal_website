@@ -3,7 +3,7 @@
     "slug": "firefighter",
     "title": "FireFighter",
     "category": "Networking · IoT concept",
-    "summary": "Earlier first-responder monitoring prototype: sensor nodes relay O₂, heart-rate and GPS readings over UDP-style mesh communication to a server dashboard. ESP32 hardware integration is a possible future revisit.",
+    "summary": "Earlier first-responder prototype. Sensor nodes send O₂, heart-rate and GPS readings over UDP-style mesh to a server dashboard. ESP32 hardware is a possible future revisit.",
     "status": "Revisit planned",
     "skills": [
       "C",
@@ -18,7 +18,7 @@
     "slug": "esp32-air-monitor",
     "title": "ESP32 Air Monitor",
     "category": "Hardware prototype",
-    "summary": "Environmental sensing, Home Assistant integration, and iterative enclosure design.",
+    "summary": "Environmental sensing, Home Assistant integration and iterative enclosure design.",
     "status": "Revisiting",
     "skills": [
       "ESP32",
