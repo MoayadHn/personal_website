@@ -16,7 +16,8 @@
   --accent2: #12b5a6;
   --accent3: #ff5d7a;
   --hero-a: #5a4bf0;
-  --hero-b: #12b5a6;
+  --hero-b: #0b7d74;
+  --accent-strong: #c93a60;
   --chip: #eef0ff;
   --radius: 18px;
   --shadow: 0 14px 40px rgba(60, 50, 160, .10);
@@ -35,8 +36,9 @@
   --accent: #9b92ff;
   --accent2: #4fe0d0;
   --accent3: #ff8aa0;
+  --accent-strong: #c93a60;
   --hero-a: #3b2fc4;
-  --hero-b: #0f8a80;
+  --hero-b: #0b7d74;
   --chip: #23205a;
   --shadow: 0 14px 40px rgba(0, 0, 0, .35);
 }
@@ -83,7 +85,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   border-bottom: 1px solid var(--line);
 }
 .header-inner { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; min-height: 44px; }
 .brand-mark {
   display: grid; place-items: center;
   width: 36px; height: 36px;
@@ -94,13 +96,13 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   font-weight: 800;
 }
 .nav { display: flex; gap: 6px; align-items: center; margin: auto; font: 600 .9rem var(--sans); }
-.nav a { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; }
+.nav a { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; min-height: 44px; }
 .nav a:hover { color: var(--text); background: var(--chip); }
 .nav a[aria-current="page"] { color: var(--accent); background: var(--chip); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .icon-btn, .menu-btn {
   display: grid; place-items: center;
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   background: var(--panel);
   border: 1px solid var(--line);
   color: var(--text);
@@ -112,12 +114,14 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   font: 700 .86rem var(--sans);
   color: #fff;
   text-decoration: none;
-  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   padding: 10px 16px;
   border-radius: 999px;
   box-shadow: 0 8px 22px rgba(90, 75, 240, .25);
+  display: inline-flex; align-items: center; min-height: 44px;
 }
 .nav-mobile-contact { display: none; }
+.footer-links a, .project-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 
 /* Buttons */
 .btn {
@@ -236,7 +240,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   box-shadow: var(--shadow);
 }
 .project-row h2 { font-size: 1.55rem; margin-bottom: .3em; }
-.project-row h2 a { color: var(--text); text-decoration: none; }
+.project-row h2 a { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .project-row h2 a:hover { color: var(--accent); }
 .project-row p { color: var(--muted); margin-bottom: 14px; }
 .project-media { background: var(--bg2); border-radius: 16px; padding: 10px; }
@@ -315,8 +319,8 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 .ask-fab {
   position: fixed; right: 20px; bottom: 20px; z-index: 28;
   display: flex; align-items: center; gap: 9px;
-  padding: 12px 18px;
-  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  padding: 12px 18px; min-height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: #fff; border: 0; border-radius: 999px;
   font: 700 .85rem var(--sans);
   box-shadow: 0 12px 30px rgba(90, 75, 240, .35);
@@ -373,7 +377,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 @media (max-width: 740px) {
   .shell { width: calc(100% - 32px); }
   .nav-mobile-contact { display: block; }
-  .nav .nav-mobile-contact { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent3)); text-align: center; margin-top: 6px; }
+  .nav .nav-mobile-contact { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); text-align: center; margin-top: 6px; }
   .contact-btn { display: none; }
   .hero { padding: 30px 24px; border-radius: 20px; }
   .hero-art { display: none; }
