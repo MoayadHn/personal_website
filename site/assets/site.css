@@ -120,7 +120,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   box-shadow: 0 8px 22px rgba(90, 75, 240, .25);
   display: inline-flex; align-items: center; min-height: 44px;
 }
-.nav-mobile-contact { display: none; }
+.nav a.nav-mobile-contact { display: none; }
 .footer-links a, .project-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 
 /* Buttons */
@@ -140,10 +140,8 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 
 /* Page scaffolding */
 .page-main { padding: 48px 0 80px; }
-.page-heading { margin-bottom: 36px; padding: 40px; border-radius: var(--radius); background: linear-gradient(120deg, var(--hero-a), var(--hero-b)); color: #fff; }
-.page-heading h1, .page-heading .eyebrow { color: #fff; }
-.page-heading .eyebrow { background: rgba(255, 255, 255, .18); }
-.page-heading p:not(.eyebrow) { font-size: 1.1rem; opacity: .92; margin: 0; max-width: 680px; }
+.page-heading { margin-bottom: 36px; padding: 8px 0 26px; border-bottom: 3px solid var(--accent); }
+.page-heading p:not(.eyebrow) { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 680px; }
 
 /* Home hero: gradient band with white type */
 .home-main { padding-top: 32px; }
@@ -192,8 +190,6 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   overflow: hidden;
 }
 .feature-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-.feature-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), #7ddc7a); }
-.feature-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent3), var(--accent)); }
 .feature-top { display: flex; align-items: center; gap: 12px; }
 .feature-icon {
   display: grid; place-items: center;
@@ -263,16 +259,10 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 
 /* Article pages */
 .article-page article { max-width: 760px; margin-inline: auto; }
-.article-heading {
-  padding: 40px; margin-bottom: 30px;
-  border-radius: var(--radius);
-  background: linear-gradient(120deg, var(--hero-a), var(--hero-b));
-  color: #fff;
-}
-.article-heading .eyebrow { background: rgba(255, 255, 255, .18); color: #fff; }
-.article-heading h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3rem); }
-.article-lead { font-size: 1.15rem; opacity: .95; margin: 0 0 14px; }
-.article-meta { font: 600 .85rem var(--sans); opacity: .85; }
+.article-heading { padding: 8px 0 26px; margin-bottom: 30px; border-bottom: 3px solid var(--accent); }
+.article-heading h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.article-lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 14px; }
+.article-meta { font: 600 .85rem var(--sans); color: var(--muted); }
 .article-body { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
 .article-body h2 { margin-top: 1.6em; }
 .article-body p, .article-body li { font-size: 1.02rem; }
@@ -319,7 +309,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 .ask-fab {
   position: fixed; right: 20px; bottom: 20px; z-index: 28;
   display: flex; align-items: center; gap: 9px;
-  padding: 12px 18px; min-height: 44px;
+  width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 1.25rem;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: #fff; border: 0; border-radius: 999px;
   font: 700 .85rem var(--sans);
@@ -327,6 +317,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   cursor: pointer;
 }
 .ask-fab:hover { transform: translateY(-2px); }
+.ask-fab > span { display: none; }
 .ask-panel {
   position: fixed; right: 20px; bottom: 80px; z-index: 29;
   width: min(360px, calc(100vw - 36px));
@@ -376,7 +367,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 32px); }
-  .nav-mobile-contact { display: block; }
+  .nav a.nav-mobile-contact { display: block; }
   .nav .nav-mobile-contact { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); text-align: center; margin-top: 6px; }
   .contact-btn { display: none; }
   .hero { padding: 30px 24px; border-radius: 20px; }
