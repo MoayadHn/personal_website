@@ -18,13 +18,21 @@ Cloudflare dashboard → Workers & Pages → `almohaishi-website` → Settings �
 
 The `wrangler.json` file defines the Worker name, `assets.directory = "./site"`, clean HTML paths, and `404.html` handling. Local testing: `npx wrangler dev` from the repository root. Preview builds should not replace the live `almohaishi.dev` production deployment. Keep Zoho MX records and the Netlify `prompt` CNAME untouched.
 
-## Adding a project
-Edit `site/data/projects.json` or `site/data/lab.json` and add an entry with fields `slug`, `title`, `category`, `summary`, `status`, `skills`, and optional `demo`, `date`, `updated`, and `image`.
-- Use a local image such as `assets/projects/storynest.svg`. Add the corresponding file under `site/assets/projects/`.
-- If no image is supplied, a default abstract software illustration is used.
-- Run **`python3 update_catalog.py`** to update the self-contained catalog for file previews and deployments.
+## Publishing content (projects, Project Lab, blog)
+Everything is managed with one script, `manage.py` (Python 3, no dependencies):
+
+```bash
+python3 manage.py new project "My project" --category "AI tools" --summary "One sentence." --skills "Python,Docker" --demo https://example.com
+python3 manage.py new lab     "Experiment" --summary "One sentence." --skills "Python"
+python3 manage.py new post    "Article title" --summary "One sentence." --category "AI automation"
+python3 manage.py check       # validate all content (exit code 1 on errors)
+python3 manage.py build       # check, then rebuild site/assets/catalog.js and sitemap entries
+```
+
+- `new` adds an entry to `site/data/projects.json`, `lab.json` or `posts.json`. Images: put an SVG at `site/assets/projects/<slug>.svg`; otherwise a default illustration is used.
+- `new post` also creates a draft page at `site/blog/<slug>/index.html`. Replace the `TODO` text with the article, then set `published: true`, `draft: false` and, after you have reviewed it, `reviewed: true` in `site/data/posts.json`.
+- `check` reports missing fields, duplicate slugs, bad dates or links, missing images or pages, and leftover `TODO` text. Published posts that are not yet `reviewed` show a warning.
 - Two most recent entries appear on the homepage automatically (based on date/updated, or catalog order if missing).
-- Available live demos and public repositories link directly from project titles. Projects without a public link display descriptions without a misleading case-study link. Prompt Studio retains its live demo link.
 
 ## Blog
 `site/data/posts.json` contains two proposed articles, with individual static pages under `site/blog/`. Articles marked `published: true` and not marked `draft: true` are shown in the catalog. Both are explicitly marked `reviewed: false` in this pull request: the owner must review their technical accuracy and editorial voice **before merging into the production branch**. AI drafts and private notes must remain outside the public `site/` folder.
