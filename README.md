@@ -47,3 +47,11 @@ Verify the new `/impressum/` and `/privacy/` pages against the deployed infrastr
 
 ## Review before merging
 Review blog claims and personal voice, the legal publication checklist, responsive navigation, all links, and the production deployment. The GitHub branch is a proposed update and is not evidence that the live domain has been deployed or visually browser-tested.
+
+## Postal address (kept out of git)
+The Impressum and privacy pages contain the token `{{POSTAL_ADDRESS}}`. The build step `scripts/build.js` replaces it with the `POSTAL_ADDRESS` build variable set in Cloudflare, so the address never appears in the repository. Without the variable, the pages show `[Postal address: TO BE COMPLETED BEFORE PUBLICATION]`.
+
+Cloudflare dashboard → Workers & Pages → `almohaishi-website` → Settings → Build:
+- Build command: `test -f scripts/build.js && node scripts/build.js || echo "no build step"`
+- Variables and secrets: add `POSTAL_ADDRESS` (single line, e.g. `Street 1, 95444 Bayreuth`).
+- Test locally: `POSTAL_ADDRESS="Street 1, 95444 Bayreuth" node scripts/build.js` (this edits the files in the working copy; do not commit the result).
