@@ -265,6 +265,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 .article-meta { font: 600 .85rem var(--sans); color: var(--muted); }
 .article-body { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
 .article-body h2 { margin-top: 1.6em; }
+.article-body > h2:first-child { margin-top: 0; }
 .article-body p, .article-body li { font-size: 1.02rem; }
 .article-body a { color: var(--accent); }
 .article-body pre { font-size: .84rem; }
@@ -365,6 +366,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   .project-row { grid-template-columns: 1fr; }
   .project-media { max-width: 440px; }
   .about-layout { grid-template-columns: 1fr; }
+  .about-portrait { max-width: 360px; }
 }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 32px); }
