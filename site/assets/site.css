@@ -363,6 +363,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   .hero-art { margin: 0; max-width: 400px; }
   .three-cards { grid-template-columns: 1fr; }
   .project-row { grid-template-columns: 1fr; }
+  .project-media { max-width: 440px; }
   .about-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 740px) {
