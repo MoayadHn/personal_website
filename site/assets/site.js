@@ -89,9 +89,10 @@
         const repo = externalLink(item.repo) ? item.repo : null;
         const primary = demo || repo;
         const title = primary ? `<a href="${escapeHtml(primary)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>` : escapeHtml(item.title);
+        const details = Array.isArray(item.details) && item.details.length ? `<ul class="project-details">${item.details.slice(0, 3).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>` : '';
         const tags = (item.skills || []).slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
         const actions = [demo && `<a href="${escapeHtml(demo)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`, repo && `<a href="${escapeHtml(repo)}" target="_blank" rel="noopener noreferrer">Source code ↗</a>`].filter(Boolean).join('');
-        return `<article class="project-row"><div class="project-copy"><span class="kicker">${escapeHtml(item.category || 'Software')}</span><h2>${title}</h2><p>${escapeHtml(item.summary || '')}</p><div class="mini-tags">${tags}</div><div class="project-bottom"><span class="status">${escapeHtml(item.status || 'In progress')}</span>${actions}</div></div><div class="project-media"><img src="${escapeHtml(pageUrl(img))}" alt="${escapeHtml(item.title)} project illustration" width="540" height="330" loading="lazy"></div></article>`;
+        return `<article class="project-row"><div class="project-copy"><span class="kicker">${escapeHtml(item.category || 'Software')}</span><h2>${title}</h2><p>${escapeHtml(item.summary || '')}</p>${details}<div class="mini-tags">${tags}</div><div class="project-bottom"><span class="status">${escapeHtml(item.status || 'In progress')}</span>${actions}</div></div><div class="project-media"><img src="${escapeHtml(pageUrl(img))}" alt="${escapeHtml(item.title)} project illustration" width="540" height="330" loading="lazy"></div></article>`;
       }).join('');
     }).catch(() => { list.innerHTML = '<div class="empty">Could not load content. Please try again later.</div>'; });
   }
@@ -123,14 +124,14 @@
     }
   });
   const answers = {
-    projects: {text:'Selected work includes Prompt Studio, PeopleFlow, StoryNest and knowledge graph experiments.', link:'projects/', label:'Explore projects'},
-    background: {text:'My background combines software engineering, academic research at the University of Bayreuth and computer science teaching at Auburn University.', link:'about/', label:'About me'},
-    skills: {text:'I work with Python, knowledge graphs, LLM applications, n8n, Make.com and agent-based automation.', link:'about/', label:'Skills and experience'},
-    research: {text:'Research into semantics, structured data and knowledge graphs informs how I build grounded, testable AI systems.', link:'about/', label:'Research background'},
-    automation: {text:'I design workflows that coordinate data, AI tools and human decisions, with logging and failure handling in mind.', link:'blog/agentic-workflows/', label:'Read the workflow article'},
-    'prompt-studio': {text:'Prompt Studio helps structure goals, context, examples, constraints and output formats when working with AI models.', link:'blog/better-prompts/', label:'Read about prompting'},
-    firefighter: {text:'FireFighter is an earlier UDP/MANET-style first-responder telemetry prototype. A real ESP32-based version is a possible future experiment.', link:'lab/', label:'Project Lab'},
-    contact: {text:'For collaboration or software/AI engineering discussions, email moayad@almohaishi.dev.', link:'mailto:moayad@almohaishi.dev', label:'Send an email'}
+    projects: {text:'Prompt Studio (live), a Notion job-matching pipeline, GraphOps (an n8n + Neo4j agent), StoryNest and PeopleFlow.', link:'projects/', label:'See projects'},
+    background: {text:'Research associate at the University of Bayreuth (LLMs and knowledge graphs, 2025–26), six years at Auburn University, and software development in Saudi Arabia before that.', link:'about/', label:'About me'},
+    skills: {text:'Python, n8n, Make.com, LLM APIs, Neo4j, SQL and Git.', link:'about/', label:'Tools'},
+    research: {text:'At Bayreuth I used LLMs to pull information out of papers and stored it in a knowledge graph. Since then I like AI output I can check against a source.', link:'about/', label:'Publications'},
+    automation: {text:'Mostly n8n and Make.com: read data from Notion or an API, run an LLM step that returns JSON, check it, and write the result back.', link:'projects/', label:'See examples'},
+    'prompt-studio': {text:'A small web tool I built for writing structured prompts: goal, context, examples, limits and output format.', link:'blog/better-prompts/', label:'Read how I write prompts'},
+    firefighter: {text:'An older C project: sensor readings (oxygen, heart rate, GPS) sent over a UDP mesh network to a dashboard.', link:'lab/', label:'Project Lab'},
+    contact: {text:'Email me at moayad@almohaishi.dev.', link:'mailto:moayad@almohaishi.dev', label:'Send an email'}
   };
   document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
     if (!askLog) return;

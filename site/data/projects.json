@@ -2,57 +2,87 @@
   {
     "slug": "prompt-studio",
     "title": "Prompt Studio",
-    "category": "AI tools",
-    "summary": "A structured workspace for designing prompts for multiple AI models.",
-    "status": "Live demo",
+    "category": "Web tool",
+    "summary": "A web tool for writing structured prompts. You fill in goal, context, examples, limits and output format, and it builds the prompt.",
+    "details": [
+      "Built and deployed it myself.",
+      "My prompting article explains the method behind it."
+    ],
+    "status": "Live",
     "skills": [
-      "Prompt engineering",
-      "Web development"
+      "Web development",
+      "Prompt design",
+      "Netlify"
     ],
     "demo": "https://prompt.almohaishi.dev",
     "image": "assets/projects/prompt-studio.svg",
-    "highlight": "Prompt builder"
+    "highlight": "Live web tool"
+  },
+  {
+    "slug": "job-application-intelligence",
+    "title": "Job Application Intelligence",
+    "category": "Automation",
+    "summary": "Reads job ads and my candidate profile from Notion, asks an LLM to compare them, and writes a fit score, skill gaps and CV tips back to Notion.",
+    "details": [
+      "Built in Make.com; moving it to n8n.",
+      "The LLM returns structured JSON, which is checked before it goes back to Notion.",
+      "I use it for my own job search."
+    ],
+    "status": "In use",
+    "skills": [
+      "Make.com",
+      "n8n",
+      "Notion API",
+      "LLMs"
+    ],
+    "image": "assets/projects/default.svg",
+    "highlight": "Notion + LLM pipeline"
+  },
+  {
+    "slug": "graphops",
+    "title": "GraphOps",
+    "category": "AI agent",
+    "summary": "An n8n assistant that checks what a planned IT change would affect. It follows dependencies in a Neo4j graph and lists the systems, teams and runbooks involved.",
+    "details": [
+      "Neo4j Aura connected to n8n through a hosted MCP server with OAuth.",
+      "Read-only queries and a human approval step; every answer points to the graph data it used.",
+      "Final project of the WBS CODING SCHOOL Agentic AI course, built on a fictional dataset."
+    ],
+    "status": "Prototype",
+    "skills": [
+      "n8n",
+      "Neo4j",
+      "MCP"
+    ],
+    "image": "assets/projects/knowledge-graph-lab.svg",
+    "highlight": "n8n + Neo4j agent"
   },
   {
     "slug": "storynest",
     "title": "StoryNest",
     "category": "Web application",
-    "summary": "A digital reading and publishing platform for children's stories.",
-    "status": "In development",
+    "summary": "A platform where authors publish children's e-books and families read them. n8n workflows handle the buyer and author steps.",
+    "status": "In progress",
     "skills": [
-      "Full-stack",
-      "AI workflows",
-      "Docker"
+      "Docker",
+      "n8n",
+      "Full-stack"
     ],
     "image": "assets/projects/storynest.svg",
-    "highlight": "Reading platform"
+    "highlight": "Children's e-books"
   },
   {
     "slug": "peopleflow",
     "title": "PeopleFlow",
-    "category": "AI automation",
-    "summary": "An agent-assisted HR onboarding and workflow automation prototype.",
-    "status": "In development",
+    "category": "Automation",
+    "summary": "An HR onboarding prototype: n8n agents that handle routine onboarding steps, connected to other tools through MCP and OAuth.",
+    "status": "Prototype",
     "skills": [
       "n8n",
       "AI agents",
       "MCP"
     ],
     "image": "assets/projects/peopleflow.svg",
-    "highlight": "HR agent workflows"
-  },
-  {
-    "slug": "knowledge-graph-lab",
-    "title": "Knowledge Graph Lab",
-    "category": "Research",
-    "summary": "Experiments connecting structured knowledge, Neo4j, and language models.",
-    "status": "Revisiting",
-    "skills": [
-      "Knowledge graphs",
-      "Neo4j",
-      "Python"
-    ],
-    "image": "assets/projects/knowledge-graph-lab.svg",
-    "highlight": "Neo4j + LLMs"
+    "highlight": "HR onboarding agents"
   }
 ]
