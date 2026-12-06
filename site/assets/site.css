@@ -47,6 +47,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  padding-bottom: 96px;
   background: var(--bg);
   color: var(--text);
   font: 16px/1.6 var(--sans);
@@ -201,7 +202,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 .feature-card h2 a:hover { color: var(--accent); }
 .feature-card p { color: var(--muted); margin: 12px 0 16px; }
 .heading-arrow { color: var(--accent); font-size: .85em; }
-.recent-links { display: grid; gap: 8px; margin-top: auto; }
+.recent-links { display: grid; gap: 8px; margin-top: 18px; }
 .recent-links a {
   display: flex; align-items: center; gap: 12px;
   padding: 10px 12px;
@@ -228,7 +229,7 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
   gap: 28px;
-  align-items: center;
+  align-items: stretch;
   padding: 28px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -239,8 +240,8 @@ pre { background: var(--chip); padding: 14px 16px; border-radius: 12px; overflow
 .project-row h2 a { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .project-row h2 a:hover { color: var(--accent); }
 .project-row p { color: var(--muted); margin-bottom: 14px; }
-.project-media { background: var(--bg2); border-radius: 16px; padding: 10px; }
-.project-media img { width: 100%; height: auto; border-radius: 10px; }
+.project-media { display: flex; align-items: center; justify-content: center; background: var(--bg2); border-radius: 16px; padding: 18px; }
+.project-media img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 10px; }
 .mini-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .mini-tags span { font: 600 .75rem var(--sans); padding: 5px 10px; border-radius: 999px; background: var(--chip); color: var(--accent); }
 .project-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 600 .85rem var(--sans); }
