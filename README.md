@@ -18,6 +18,13 @@ Cloudflare dashboard → Workers & Pages → `almohaishi-website` → Settings �
 
 The `wrangler.json` file defines the Worker name, `assets.directory = "./site"`, clean HTML paths, and `404.html` handling. Local testing: `npx wrangler dev` from the repository root. Preview builds should not replace the live `almohaishi.dev` production deployment. Keep Zoho MX records and the Netlify `prompt` CNAME untouched.
 
+## Postal address (Impressum and privacy)
+The address is not stored in Git. `site/impressum/` and `site/privacy/` contain the placeholders `{{IMPRESSUM_ADDRESS}}` and `{{IMPRESSUM_ADDRESS_INLINE}}`. A small Worker (`worker/index.js`) runs first for those two pages and fills them in from the variable `IMPRESSUM_ADDRESS`.
+- Cloudflare dashboard → Workers & Pages → `almohaishi-website` → Settings → Variables and Secrets → add `IMPRESSUM_ADDRESS` (type **Secret**), lines separated by `|`, e.g. `Street 1|12345 City`.
+- `keep_vars: true` in `wrangler.json` keeps dashboard variables when a new build deploys.
+- Local test with the address: put `IMPRESSUM_ADDRESS="Street 1|12345 City"` in `.dev.vars` (ignored by Git) and run `npx wrangler dev`. A plain `python3 -m http.server` preview shows the placeholder.
+- Worker tests: `node worker/index.test.mjs`.
+
 ## Adding a project
 Edit `site/data/projects.json` or `site/data/lab.json` and add an entry with fields `slug`, `title`, `category`, `summary`, `status`, `skills`, and optional `demo`, `date`, `updated`, and `image`.
 - Use a local image such as `assets/projects/storynest.svg`. Add the corresponding file under `site/assets/projects/`.
@@ -36,7 +43,7 @@ Currently displays **Coming soon** only; no addresses are collected. Integrate a
 The optional floating **Ask about my work** panel provides curated, rule-based responses drawn from public biography/project information. It is **not yet a generative AI chatbot**, makes no remote AI calls, and collects no user messages. The new curated questions include research, workflow automation, Prompt Studio, and FireFighter. A true AI assistant would require a separately secured backend, approved knowledge content, rate limits, privacy disclosures and an LLM provider.
 
 ## Before public launch
-Verify the new `/impressum/` and `/privacy/` pages against the deployed infrastructure. The Impressum still **requires a complete postal address** and the privacy statement needs the actual host, retention, and processing details; see `site/LEGAL_PUBLICATION_CHECKLIST.md`. These pages are not a legal certification. Check desktop/mobile layouts and the accessibility of navigation, image descriptions and interactive controls.
+The Impressum and privacy notice are filled in (Cloudflare hosting, Zoho EU email; the address comes from the `IMPRESSUM_ADDRESS` variable). Re-check them when hosting, email or site features change; see `docs/LEGAL_PUBLICATION_CHECKLIST.md`. They are not legal advice.
 
 ## Changes in this refresh
 - Shorter landing-page copy, prominent work links, and simpler supporting text.

@@ -1,10 +1,14 @@
 {
   "name": "almohaishi-website",
   "compatibility_date": "2026-11-12",
+  "main": "worker/index.js",
+  "keep_vars": true,
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/impressum/*", "/privacy/*"]
   },
   "previews": {}
 }

@@ -46,7 +46,7 @@
     "details": [
       "Neo4j Aura connected to n8n through a hosted MCP server with OAuth.",
       "Read-only queries and a human approval step; every answer points to the graph data it used.",
-      "Final project of the WBS CODING SCHOOL Agentic AI course, built on a fictional dataset."
+      "Built and tested on a fictional company dataset."
     ],
     "status": "Prototype",
     "skills": [
